@@ -14,6 +14,14 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 PROXIES = {}
 TOR_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0"
 DATA_ID = "__UNIVERSAL_DATA_FOR_REHYDRATION__"
+DEBUG = False
+
+
+def note(label: str, exc: Exception = None) -> None:
+    if not DEBUG:
+        return
+    detail = f"  ({type(exc).__name__}: {exc})" if exc else ""
+    print(f"{Fore.LIGHTBLACK_EX}    [debug] {label}{detail}{Style.RESET_ALL}")
 
 RAW = r"""[0;37;48;2;0;0;0m   [0;90;48;2;0;0;0m▄[0;36;48;2;0;0;0m▄[0;90;48;2;0;0;0m▄▄▄▄▄▄▄▄[0;37;48;2;0;0;0m [0;90;48;2;0;0;0m▄▄▄▄▄▄[0;37;48;2;0;0;0m [0;90;48;2;0;0;0m▄▄▄▄▄▄[0;37;48;2;0;0;0m [0;90;48;2;0;0;0m▄▄▄▄▄▄[0;37;48;2;0;0;0m [0;90;48;2;0;0;0m▄▄▄▄▄▄[0;37;48;2;0;0;0m      [0;90;48;2;0;0;0m▄▄▄▄▄▄▄▄▄[0;37;48;2;0;0;0m▄▄▄▄▄ [0;90;48;2;0;0;0m▄▄▄▄▄[0;37;48;2;0;0;0m▄ [0;90;48;2;0;0;0m▄▄▄▄▄▄[0;37;48;2;0;0;0m [0;90;48;2;0;0;0m▄▄▄▄▄▄[0;37;48;2;0;0;0m      [0;90;48;2;0;0;0m▄▄▄▄▄▄▄▄▄[0;37;48;2;0;0;0m▄▄▄▄▄   [0;90;48;2;0;0;0m▄▄▄▄▄▄▄▄▄[0;37;48;2;0;0;0m   [0;90;48;2;0;0;0m▄▄▄▄▄▄[0;37;48;2;0;0;0m [0;90;48;2;0;0;0m▄▄▄▄▄▄[0m
 [0;90;48;2;0;0;0m▄[0;90;46m▀▄▄[0;90;48;2;0;0;0m░░░░░[0;31;48;2;0;0;0m░[0;90;48;2;0;0;0m░░[0;90;47m█[0;37;48;2;0;0;0m [0;90;48;2;0;0;0m░[0;33;48;2;0;0;0m░[0;90;48;2;0;0;0m░░░[0;90;47m█[0;37;48;2;0;0;0m [0;90;47m█[0;90;48;2;0;0;0m░[0;31;48;2;0;0;0m░[0;90;48;2;0;0;0m░░[0;90;47m░[0;37;48;2;0;0;0m [0;90;48;2;0;0;0m░[0;33;48;2;0;0;0m░[0;90;48;2;0;0;0m░░░[0;90;47m█[0;37;48;2;0;0;0m [0;90;47m█[0;90;48;2;0;0;0m░[0;31;48;2;0;0;0m░[0;90;48;2;0;0;0m░░[0;90;47m█[0;37;48;2;0;0;0m      [0;90;48;2;0;0;0m█[0;31;48;2;0;0;0m░░░░[0;33;48;2;0;0;0m░[0;31;48;2;0;0;0m░[0;90;48;2;0;0;0m░░░░[0;31;48;2;0;0;0m░░[0;90;47m▒[0;37;48;2;0;0;0m [0;90;48;2;0;0;0m░[0;33;48;2;0;0;0m░[0;90;48;2;0;0;0m░░░[0;37;48;2;0;0;0m█ [0;90;48;2;0;0;0m░[0;33;48;2;0;0;0m░[0;90;48;2;0;0;0m░░░[0;90;47m█[0;37;48;2;0;0;0m [0;90;47m█[0;90;48;2;0;0;0m░[0;31;48;2;0;0;0m░[0;90;48;2;0;0;0m░░[0;90;47m░[0;37;48;2;0;0;0m      [0;90;48;2;0;0;0m█[0;31;48;2;0;0;0m░░░░[0;33;48;2;0;0;0m░[0;31;48;2;0;0;0m░[0;90;48;2;0;0;0m░░░░[0;31;48;2;0;0;0m░░[0;90;47m▒[0;37;48;2;0;0;0m  [0;90;48;2;0;0;0m█░░░░░░[0;31;48;2;0;0;0m░░░[0;90;47m▐[0;37;48;2;0;0;0m  [0;90;48;2;0;0;0m░[0;33;48;2;0;0;0m░[0;90;48;2;0;0;0m░░░[0;90;47m█[0;37;48;2;0;0;0m [0;90;47m█[0;90;48;2;0;0;0m░[0;31;48;2;0;0;0m░[0;90;48;2;0;0;0m░░[0;90;47m░[0m
@@ -128,7 +136,8 @@ class SKYTIKTOK:
         seen = set()
         try:
             self.driver.get(f"https://www.tiktok.com/@{self.username}")
-        except Exception:
+        except Exception as e:
+            note("profile page load failed", e)
             return vids
         time.sleep(4.0)
         for _ in range(8):
@@ -136,7 +145,8 @@ class SKYTIKTOK:
             time.sleep(1.6)
             try:
                 links = self.driver.find_elements(By.XPATH, '//a[contains(@href, "/video/")]')
-            except Exception:
+            except Exception as e:
+                note("video link scan failed", e)
                 links = []
             for l in links:
                 try:
@@ -164,20 +174,24 @@ class SKYTIKTOK:
                 if btns:
                     btns[0].click()
                     time.sleep(1.6)
-            except Exception:
-                pass
+            except Exception as e:
+                note("Load more click failed", e)
         return vids
 
     def scrape_video_stats(self, url: str) -> dict:
         from selenium.webdriver.common.by import By
 
         stats = {"likes": 0, "comments": 0, "shares": 0, "plays": 0}
-        self.driver.get(url)
+        try:
+            self.driver.get(url)
+        except Exception as e:
+            note("video page load failed", e)
         time.sleep(3.0)
         selectors = {
-            "likes": '[data-e2e="video-player-likes"], [data-e2e="video-likes"]',
-            "comments": '[data-e2e="video-player-comments"], [data-e2e="video-comments-count"]',
-            "shares": '[data-e2e="video-player-share"]',
+            "plays": '[data-e2e="video-views"], [data-e2e="video-player-views"], [data-e2e="browse-video-views"]',
+            "likes": '[data-e2e="video-player-likes"], [data-e2e="video-likes"], [data-e2e="browse-video-likes"]',
+            "comments": '[data-e2e="video-player-comments"], [data-e2e="video-comments-count"], [data-e2e="browse-video-comments"]',
+            "shares": '[data-e2e="video-player-share"], [data-e2e="video-share"]',
         }
         for key, sel in selectors.items():
             try:
@@ -186,8 +200,10 @@ class SKYTIKTOK:
                     if t:
                         stats[key] = self._parse_num(t)
                         break
-            except Exception:
-                pass
+                if stats[key] == 0:
+                    note(f"{key}: selector matched no value for {url}")
+            except Exception as e:
+                note(f"{key}: selector failed", e)
         return stats
 
     @staticmethod
@@ -214,7 +230,10 @@ class SKYTIKTOK:
     def fetch_comments_browser(self, url: str) -> list:
         from selenium.webdriver.common.by import By
 
-        self.driver.get(url)
+        try:
+            self.driver.get(url)
+        except Exception as e:
+            note("comment page load failed", e)
         time.sleep(3.5)
         for _ in range(5):
             self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
@@ -222,34 +241,49 @@ class SKYTIKTOK:
 
         xpaths = [
             '//div[contains(@data-e2e,"comment-level-1")]',
+            '//div[contains(@data-e2e,"commentItem")]',
+            '[data-e2e="comment-list"]//li',
             '[data-e2e="comment-list"]//div[contains(@class,"ItemHeader")]/following-sibling::div[1]',
             '//div[contains(@class,"CommentItem")]',
-            '[data-e2e="comment-level-1"] p',
+            '[data-e2e="comment-level-1"] span[dir="auto"]',
         ]
         nodes = []
         for xp in xpaths:
             try:
                 nodes = self.driver.find_elements(By.XPATH, xp)
-            except Exception:
+            except Exception as e:
+                note(f"comment xpath failed: {xp}", e)
                 nodes = []
             if nodes:
                 break
-
+        if not nodes:
+            note("no comment nodes matched any selector")
         comments = []
         for n in nodes:
             try:
-                raw_text = n.text.strip()
-            except Exception:
+                raw_text = n.text
+            except Exception as e:
+                note("comment node text unreadable", e)
                 continue
-            if not raw_text or len(raw_text) > 320:
-                continue
-            text = " ".join(raw_text.split())
-            for junk in ("Reply", "likes", "like", "Translation", "See translation", "View translation"):
-                text = text.replace(junk, " ")
-            text = " ".join(text.split())
-            if text:
-                comments.append({"text": text[:220]})
+            cleaned = self._clean_comment(raw_text)
+            if cleaned:
+                comments.append({"text": cleaned[:220]})
         return comments
+
+    @staticmethod
+    def _clean_comment(raw: str) -> str:
+        if not raw:
+            return ""
+        text = " ".join(raw.split())
+        text = re.sub(r"\bSee translation\b", " ", text, flags=re.I)
+        text = re.sub(r"\bView translation\b", " ", text, flags=re.I)
+        text = re.sub(r"\bTranslation\b", " ", text, flags=re.I)
+        text = re.sub(r"\bReply(?:s)?\b", " ", text, flags=re.I)
+        text = re.sub(r"\s+\d[\d.,]*[KMB]?\s*(?:like|likes)\s*$", " ", text, flags=re.I)
+        text = re.sub(r"^\s*\d[\d.,]*[KMB]?\s*(?:like|likes)\s*", " ", text, flags=re.I)
+        text = re.sub(r"\s+[·•]\s*$", " ", text)
+        text = " ".join(text.split())
+        return text
 
     def run(self) -> None:
         print(f"{Style.BRIGHT}{Fore.WHITE}{'=' * 56}{Style.RESET_ALL}")
@@ -289,12 +323,27 @@ class SKYTIKTOK:
             sys.exit(0)
 
         print(f"{Fore.YELLOW}[*] Enumerating videos (reels)...{Style.RESET_ALL}")
-        videos = self.fetch_videos(info)
+        blob_videos = self.fetch_videos(info)
+        videos = blob_videos[:]
         source = "embedded blob"
-        if not videos and self.authenticated:
-            print(f"{Fore.CYAN}[>] Blob had no itemList. Enumerating through the browser instead...{Style.RESET_ALL}")
-            videos = self.fetch_videos_browser(limit=40)
-            source = "browser"
+
+        if self.authenticated:
+            if videos:
+                print(f"{Fore.CYAN}[>] Blob gave {len(videos)}. Cross-checking the browser for the full list...{Style.RESET_ALL}")
+            browser_videos = self.fetch_videos_browser(limit=60)
+            if browser_videos:
+                by_id = {v.get("id"): v for v in videos if v.get("id")}
+                merged = list(videos)
+                for bv in browser_videos:
+                    if bv.get("id") not in by_id:
+                        merged.append(bv)
+                if len(merged) > len(videos):
+                    videos = merged
+                    source = "blob + browser"
+                else:
+                    source = "browser" if not blob_videos else source
+            elif not videos:
+                note("browser enumeration returned nothing and blob had no itemList")
 
         if not videos:
             print(f"{Fore.YELLOW}[~] Video list is signed-server-side; anonymous mode returns profile stats only. Add --login to enumerate through the browser.{Style.RESET_ALL}")
@@ -361,11 +410,12 @@ class SKYTIKTOK:
         if self.driver:
             try:
                 self.driver.quit()
-            except Exception:
-                pass
+            except Exception as e:
+                note("driver cleanup failed", e)
 
 
 def main():
+    global DEBUG
     parser = argparse.ArgumentParser(
         description="SKYTIKTOK - TikTok OSINT",
         epilog="Cookies from --login are held in memory for the current run only. Nothing is written to disk.",
@@ -377,8 +427,11 @@ def main():
                         help="Route the browser and all requests through a local Tor SOCKS proxy")
     parser.add_argument("--tor-port", type=int, default=9150,
                         help="Tor SOCKS port (9150 = Tor Browser, 9050 = standalone tor). Default 9150")
+    parser.add_argument("--verbose", action="store_true",
+                        help="Show debug notes when a selector or page step fails instead of failing silently")
     args = parser.parse_args()
 
+    DEBUG = args.verbose
     banner()
 
     if args.tor:
