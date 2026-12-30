@@ -1,31 +1,50 @@
-SKY GRAM License
+SKYTIKTOK License — Source Available, Non-Commercial, No Redistribution
 Copyright (c) 2026 sky eyes
 
-Permission is granted to use this software, as-is, for lawful
-educational and research purposes.
+This is NOT an OSI-approved open-source license. SKYTIKTOK is released as
+SOURCE-AVAILABLE software: the code is public to read and to run, but it is
+not free and it is not licensed for redistribution. The short terms are
+summarized below, then stated in full.
 
-The following are not permitted under any circumstance:
+SUMMARY
+  You MAY:   read the code, run it locally, study it.
+  You MAY NOT: redistribute it, re-share it, sell it, use it commercially,
+               or present it as your own.
 
-- Redistributing, republishing, re-uploading, mirroring, forking into a
-  public account, or otherwise re-sharing this software or any copy of it
-  under your own name, account, or project.
-- Presenting this software, in whole or in part, as your own work.
-- Selling, sublicensing, or commercially deploying it.
+1. GRANT
+   A personal, non-exclusive, non-transferable, revocable license to:
+     - view and study the source code;
+     - install and run the software locally for lawful personal,
+       educational, or research use.
 
-This software may not be shared on your end. It remains the sole
-property of the author. The author retains all rights not expressly
-granted above.
+2. NO REDISTRIBUTION
+   You may not re-upload, republish, mirror, fork into your own public
+   account or project, package, or otherwise re-share this software or any
+   copy or substantial part of it under your own name, account, or project.
 
-Responsibility for use: every person who obtains and runs this software
-uses it entirely at their own risk and under their own responsibility.
-The user alone is accountable for how it is used, for any account used
-to log in, for compliance with the applicable platform's Terms of
-Service and all applicable laws, and for any consequence that follows.
+3. NO COMMERCIAL USE
+   You may not sell, sublicense, license, monetize, host as a paid service,
+   embed in a commercial product, or otherwise use this software for
+   commercial advantage or monetary compensation.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
+4. NO REPRESENTATION
+   You may not present this software, in whole or in part, as your own work
+   or as the work of another, and you may not remove or alter the author
+   attribution.
+
+5. USER RESPONSIBILITY
+   Every person who obtains and runs this software uses it entirely at their
+   own risk and under their own responsibility. The user alone is accountable
+   for how it is used, for any account used to log in, for compliance with the
+   applicable platform's Terms of Service and all applicable laws, and for any
+   consequence that follows. The author accepts no liability for misuse.
+
+6. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+All rights not expressly granted above are reserved by the author.
