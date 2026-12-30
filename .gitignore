@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# never commit auth — this build has no persistence anyway
+.skygram_session.json
+*.session.json
+cookies.json
+
+.DS_Store
+Thumbs.db
