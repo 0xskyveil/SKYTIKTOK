@@ -7,7 +7,7 @@ TikTok OSINT — give it a username, get the profile stats, video likes and comm
 <p align="center">
   <a href="#"><img src="https://img.shields.io/badge/SKYTIKTOK-TikTok%20OSINT-fe2c55?style=for-the-badge&logo=tiktok&logoColor=white" alt="SKYTIKTOK"></a>
   <img src="https://img.shields.io/badge/python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/license-custom--no--redistribution-orange?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/license-source--available%20(non--commercial)-orange?style=for-the-badge" alt="License">
   <img src="https://img.shields.io/badge/cookies-no--persistence-informational?style=for-the-badge" alt="No cookie persistence">
   <img src="https://img.shields.io/badge/tor-ready-5aa0ff?style=for-the-badge&logo=torproject&logoColor=white" alt="Tor ready">
   <img src="https://img.shields.io/badge/built%20by-sky%20eyes-black?style=for-the-badge&logo=skycharts&logoColor=white" alt="made by sky eyes">
@@ -105,7 +105,15 @@ liable for how it is used or for any consequence.
 
 ## License
 
-This software is **not free to redistribute**. You may not re-upload, mirror,
-fork into a public account, or otherwise re-share it under your own name or
-account, and you may not present it as your own work. You may use it, lawfully,
-as-is. See [LICENSE](LICENSE) for the full terms.
+**This is not an OSI-approved open-source license.** SKYTIKTOK is
+**source-available** — the code is public to read and run, but not free and not
+licensed for redistribution.
+
+You may **read, study, and run it locally** for lawful personal, educational,
+or research use.
+
+You may **not** re-upload, mirror, fork into a public account, or otherwise
+re-share it under your own name or account; **not** sell, sublicense, monetize,
+or use it commercially; **not** present it as your own work.
+
+Full terms are in [LICENSE](LICENSE).
